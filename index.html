@@ -145,16 +145,21 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 
 #joy{left:max(8px,env(safe-area-inset-left));width:148px;height:148px;gap:2px}
 
+/* Walnut analog control: transform-only knob; no images, filters or extra frames. */
+#joy,#joy:active{display:block;pointer-events:auto;width:136px;height:136px;border:6px solid #755036;border-radius:50%;padding:0;background:repeating-linear-gradient(14deg,#b57e4210 0 2px,#21110918 3px 7px),radial-gradient(circle at 42% 36%,#493021,#20150e 72%);box-shadow:inset 0 2px 3px #d5a16c80,inset 0 -3px 5px #160c08,0 3px 5px #0008,0 0 12px #7cb64d30;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:5px}
+#joy:before{content:'';display:block;position:absolute;inset:7px;border:2px solid #1d120c;border-radius:50%;box-shadow:inset 0 2px 8px #000b,0 1px #b47c4944;pointer-events:none}
+#knob{display:block;position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border:2px solid #895b39;border-radius:50%;background:repeating-linear-gradient(22deg,#b8874c14 0 2px,#1e100b1c 3px 6px),radial-gradient(ellipse at 32% 24%,#996740,#684029 44%,#3a2318 85%);box-shadow:inset 0 2px 3px #e4b47c99,inset -4px -5px 9px #1c100b88,0 5px 8px #000a;pointer-events:none;will-change:transform}
+#joy.resting #knob{transition:transform .1s ease-out}#joy.engaged{box-shadow:inset 0 2px 3px #d5a16c80,inset 0 -3px 5px #160c08,0 3px 5px #0008,0 0 14px #80c15455}
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#081d19">
 <link rel="apple-touch-icon" href="./icon-512.png">
 </head><body><div id="splash" role="status" aria-live="polite"><div><div class="emblem" aria-hidden="true"></div><h1>Block Duniya</h1><p>Apni duniya tayyar ho rahi hai…</p><div class="loadTrack" aria-hidden="true"><i></i></div></div></div>
 <div id="top"><div id="brand">BLOCK DUNIYA <small id="modeBadge">Creative</small></div><button id="cameraBtn">Camera: Upar</button><button id="quality">Low</button><button id="sound">Awaaz: band</button><button id="menu">Menu</button></div><div id="cross"></div><div id="note" role="status" aria-live="polite"></div><div id="stats"></div>
-<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Banao</button><button id="eatBtn">Khao</button></div><div id="craftPanel"></div><div id="death"><section><h1>Aap shikast ho gaye</h1><p>Samaan mehfooz hai.</p><button id="respawn">Dobara</button></section></div><div id="mobile"><div id="look" aria-label="Idhar drag se dekho"></div><div id="joy" role="group" aria-label="Chalna"><span id="knob" hidden></span><button class="dir up" data-x="0" data-y="-1" aria-label="Aagay" aria-pressed="false">▲</button><button class="dir left" data-x="-1" data-y="0" aria-label="Baen" aria-pressed="false">◀</button><button class="dir right" data-x="1" data-y="0" aria-label="Daen" aria-pressed="false">▶</button><button class="dir down" data-x="0" data-y="1" aria-label="Peechay" aria-pressed="false">▼</button></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Todo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Todo</span></button><button id="place" aria-label="Rakh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Rakh</span></button></div></div><div id="dock" aria-label="Samaan"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Hara</span><small>Tap se chuno · ↔ swipe</small></div><div id="bar" aria-label="Block chuno"></div><div id="gear" aria-label="Auzaar aur seb"></div></div>
+<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Banao</button><button id="eatBtn">Khao</button></div><div id="craftPanel"></div><div id="death"><section><h1>Aap shikast ho gaye</h1><p>Samaan mehfooz hai.</p><button id="respawn">Dobara</button></section></div><div id="mobile"><div id="look" aria-label="Idhar drag se dekho"></div><div id="joy" class="resting" role="group" tabindex="0" aria-label="Chalna: drag in any direction; WASD or arrow keys"><span id="knob" aria-hidden="true"></span></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Todo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Todo</span></button><button id="place" aria-label="Rakh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Rakh</span></button></div></div><div id="dock" aria-label="Samaan"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Hara</span><small>Tap se chuno · ↔ swipe</small></div><div id="bar" aria-label="Block chuno"></div><div id="gear" aria-label="Auzaar aur seb"></div></div>
 <div id="overlay"><section class="panel"><div class="emblem" aria-hidden="true"></div><small class="eyebrow">APNI DUNIYA · APNI MARZI</small><h1>Block Duniya</h1><p class="intro">Chhoti si duniya, baray khayal.<br>Apna safar chuno aur shuru ho jao.</p><div class="modeChoices" role="group" aria-label="Khel ka mode"><button id="modeBtn" aria-pressed="false">Creative<span>Azad banao · be-hisaab blocks</span></button><button id="survivalChoice" aria-pressed="false">Survival<span>Sehat · bhook · jama karo</span></button></div><p id="modeInfo" role="status" aria-live="polite"></p><button id="start">Khelo</button><div class="row"><button id="settingsBtn">Settings</button><button id="aboutBtn">Game ke bare mein</button></div><p class="foot">BANAO · KHOJO · APNA BANAO</p></section></div>
 <div id="settingsSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden><section class="sheetCard"><h2 id="settingsTitle">Settings</h2><div class="settingRow"><label for="appQuality">Tasveer ki quality<br><small>Low: phone par halka</small></label><button id="appQuality" role="switch" aria-checked="false">Low</button></div><div class="settingRow"><label for="sensitivity">Camera ki raftaar</label><input id="sensitivity" type="range" min="50" max="150" step="10" value="100" aria-label="Camera ki raftaar"></div><p id="saveInfo" role="status"></p><p>Duniya isi browser mein khud save hoti hai. Browser data saaf karne se save mit sakti hai.</p><button id="new" class="danger">Naya game</button><button class="closeSheet">Wapas</button></section></div>
-<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">Game ke bare mein</h2><p>Block Duniya — apni chhoti duniya mein banao aur khojo. Tamam block art aur naqsh code se banay gaye hain.</p><button id="helpBtn">Madad dikhao / chhupao</button><p id="help">Baen teer buttons se chalo, daen drag se camera ghumao aur upar/neechay dekho. Jump se chhalang, Todo se toro, Rakh se block rakho. Neechay samaan chuno. Camera se Upar / Aankh. Survival mein Banao aur Khao istemal karo. Desktop: WASD, Space, Q / E; Esc se mouse azad.</p><button class="closeSheet">Wapas</button></section></div>
+<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">Game ke bare mein</h2><p>Block Duniya — apni chhoti duniya mein banao aur khojo. Tamam block art aur naqsh code se banay gaye hain.</p><button id="helpBtn">Madad dikhao / chhupao</button><p id="help">Baen lakri joystick ko drag karke chalo, daen drag se camera ghumao aur upar/neechay dekho. Jump se chhalang, Todo se toro, Rakh se block rakho. Neechay samaan chuno. Camera se Upar / Aankh. Survival mein Banao aur Khao istemal karo. Desktop: WASD, Space, Q / E; Esc se mouse azad.</p><button class="closeSheet">Wapas</button></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js"></script>
 <script>
 requestAnimationFrame(()=>{setTimeout(()=>{
@@ -437,18 +442,23 @@ if(ok){beep();
 $('note').textContent=place?names[selected-1]+' rakha':'Block tora';
 }return ok;
 }
-const keys={},stick={x:0,y:0};
+const keys={},stick={x:0,y:0},motion={x:0,z:0,speed:0,heading:0};
 function jump(){if(running&&player.ground){player.vy=Math.sqrt(2*20*1.25);
 player.ground=false;
 }}
 function physics(dt){let sx=stick.x+(keys.KeyD?1:0)-(keys.KeyA?1:0),sz=stick.y+(keys.KeyS?1:0)-(keys.KeyW?1:0),len=Math.hypot(sx,sz);
 if(len>1){sx/=len;
 sz/=len;
-}let wet=get(Math.floor(player.x),Math.floor(player.y+.3),Math.floor(player.z))===12, pace=wet?.45:1;let dx=(sx*Math.cos(yaw)+sz*Math.sin(yaw))*5.72*dt*pace,dz=(-sx*Math.sin(yaw)+sz*Math.cos(yaw))*5.72*dt*pace;
+}const targetX=sx*Math.cos(yaw)+sz*Math.sin(yaw),targetZ=-sx*Math.sin(yaw)+sz*Math.cos(yaw),blend=1-Math.exp(-18*dt);
+if(len>.001){motion.x+=(targetX-motion.x)*blend;motion.z+=(targetZ-motion.z)*blend;}else{motion.x=motion.z=0;}
+const oldX=player.x,oldZ=player.z;
+let wet=get(Math.floor(player.x),Math.floor(player.y+.3),Math.floor(player.z))===12, pace=wet?.45:1;let dx=motion.x*5.72*dt*pace,dz=motion.z*5.72*dt*pace;
 let nx=Math.max(.31,Math.min(W-.31,player.x+dx));
 if(!collides(nx,player.y,player.z))player.x=nx;
 let nz=Math.max(.31,Math.min(W-.31,player.z+dz));
 if(!collides(player.x,player.y,nz))player.z=nz;
+motion.speed=Math.hypot(player.x-oldX,player.z-oldZ)/Math.max(dt,.001);
+if(motion.speed>.02)motion.heading=Math.atan2(-(player.x-oldX),-(player.z-oldZ));
 player.vy-=20*dt;
 let dy=player.vy*dt,steps=Math.max(1,Math.ceil(Math.abs(dy)/.08));
 player.ground=false;
@@ -494,38 +504,18 @@ lx=e.clientX;
 ly=e.clientY;
 }};
 $('look').onpointerup=$('look').onpointercancel=()=>lookId=null;
-let joyId=null;
-function joyMove(e){let r=$('joy').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),m=Math.min(36,l);
-stick.x=l?x/l*m/36:0;
-stick.y=l?y/l*m/36:0;
-$('knob').style.transform='translate('+stick.x*30+'px,'+stick.y*30+'px)';
-}$('joy').onpointerdown=e=>{if(joyId!==null)return;
-e.preventDefault();
-joyId=e.pointerId;
-e.currentTarget.setPointerCapture(e.pointerId);
-joyMove(e);
-};
-$('joy').onpointermove=e=>{if(e.pointerId===joyId)joyMove(e);
-};
-$('joy').onpointerup=$('joy').onpointercancel=e=>{if(e.pointerId!==joyId)return;
-joyId=null;
-stick.x=stick.y=0;
-$('knob').style.transform='';
-};
-// Direction buttons feed the same normalized movement vector; two thumbs can combine directions.
-const heldDirections=new Map();
-function refreshDirections(){let x=0,y=0;for(const b of heldDirections.values()){x+=Number(b.dataset.x);y+=Number(b.dataset.y);}const n=Math.max(1,Math.hypot(x,y));stick.x=x/n;stick.y=y/n;joyId=heldDirections.size?'dpad':null;for(const b of $('joy').querySelectorAll('.dir'))b.setAttribute('aria-pressed',String([...heldDirections.values()].includes(b)));}
-for(const button of $('joy').querySelectorAll('.dir')){
- button.onpointerdown=e=>{e.preventDefault();e.stopPropagation();button.setPointerCapture(e.pointerId);heldDirections.set(e.pointerId,button);refreshDirections();};
- button.onpointermove=e=>e.stopPropagation();
- const release=e=>{e.stopPropagation();heldDirections.delete(e.pointerId);refreshDirections();};
- button.onpointerup=button.onpointercancel=button.onlostpointercapture=release;
- button.onkeydown=e=>{if(e.code!=='Space'&&e.code!=='Enter')return;e.preventDefault();e.stopPropagation();heldDirections.set('key-'+button.className,button);refreshDirections();};
- button.onkeyup=e=>{if(e.code!=='Space'&&e.code!=='Enter')return;e.preventDefault();e.stopPropagation();heldDirections.delete('key-'+button.className);refreshDirections();};
- button.onblur=()=>{heldDirections.delete('key-'+button.className);refreshDirections();};
-}
-function clearDirections(){heldDirections.clear();refreshDirections();}
+let joyId=null,joyRect=null;
+function clearDirections(){joyId=null;stick.x=stick.y=motion.x=motion.z=0;$('knob').style.transform='';$('joy').classList.remove('engaged');$('joy').classList.add('resting');for(const k in keys)delete keys[k];}
+function joyMove(e){const r=joyRect,x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),radius=(r.width-78)/2-6,m=Math.min(radius,l),strength=Math.max(0,(m/radius-.09)/.91);stick.x=l?x/l*strength:0;stick.y=l?y/l*strength:0;$('knob').style.transform='translate('+(l?x/l*m:0)+'px,'+(l?y/l*m:0)+'px)';}
+$('joy').onpointerdown=e=>{if(joyId!==null||!running||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();joyRect=$('joy').getBoundingClientRect();joyId=e.pointerId;$('joy').classList.remove('resting');$('joy').classList.add('engaged');e.currentTarget.setPointerCapture(e.pointerId);joyMove(e);};
+$('joy').onpointermove=e=>{if(e.pointerId===joyId){e.preventDefault();joyMove(e);}};
+$('joy').onpointerup=$('joy').onpointercancel=$('joy').onlostpointercapture=e=>{if(e.pointerId===joyId)clearDirections();};
+const arrowKeys={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD'};
+$('joy').onkeydown=e=>{if(arrowKeys[e.code]){e.preventDefault();keys[arrowKeys[e.code]]=true;}};
+$('joy').onkeyup=e=>{if(arrowKeys[e.code]){e.preventDefault();delete keys[arrowKeys[e.code]];}};
+$('joy').onblur=clearDirections;
 window.addEventListener('blur',clearDirections);
+window.addEventListener('resize',clearDirections);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearDirections();});
 // Independent pointer actions work while another thumb holds a direction.
 for(const [id,run] of [['jump',jump],['break',()=>action(false)],['place',()=>action(true)]]){
@@ -610,6 +600,17 @@ scene.add(g);
 return g;
 }
 const avatar=person();
+// Original trail explorer: reuse the existing cube and materials.
+const walnut=new THREE.MeshLambertMaterial({color:0x493023}),mossCloth=new THREE.MeshLambertMaterial({color:0x647747}),brass=new THREE.MeshLambertMaterial({color:0xb99050});
+avatar.children[1].material=mossCloth;
+part(avatar,walnut,0,1.79,.015,.5,.12,.5);
+part(avatar,walnut,0,1.69,.21,.49,.18,.10);
+part(avatar,walnut,0,.78,0,.56,.09,.32);
+part(avatar,brass,0,.78,-.17,.10,.07,.025);
+for(const side of [-1,1])part(avatar,walnut,side*.15,.09,-.035,.24,.16,.32);
+// Shoulder/hip pivots instead of spinning each limb around its middle.
+avatar.userData.limbs=avatar.userData.limbs.map((mesh,i)=>{const pivot=new THREE.Group();pivot.position.copy(mesh.position);pivot.position.y+=i%2?.25:.26;avatar.add(pivot);pivot.add(mesh);mesh.position.set(0,i%2?-.25:-.26,0);return pivot;});
+let gaitBlend=0,idleTime=0;
 function swing(g,t,z=false){g.userData.limbs.forEach((p,i)=>{if(!z||i%2===0)p.rotation.x=Math.sin(t+(i<2?0:Math.PI))*.55;
 });
 }
@@ -725,10 +726,13 @@ if(drop&&Math.random()<.4)add('apple');
 }
 function survival(dt){avatar.visible=upper;
 avatar.position.set(player.x,player.y,player.z);
-avatar.rotation.y=yaw;
-let moving=Math.hypot(stick.x,stick.y)||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD;
-walkTime+=dt*(moving?9:0);
-swing(avatar,moving?walkTime:0);
+const turn=Math.atan2(Math.sin(motion.heading-avatar.rotation.y),Math.cos(motion.heading-avatar.rotation.y));
+avatar.rotation.y+=turn*(1-Math.exp(-14*dt));
+const moving=player.ground?Math.min(1,motion.speed/5.72):0;
+gaitBlend+=(moving-gaitBlend)*(1-Math.exp(-14*dt));
+walkTime+=dt*motion.speed*1.7;idleTime+=dt;
+avatar.userData.limbs.forEach((p,i)=>{const phase=i===0||i===3?0:Math.PI;p.rotation.x=Math.sin(walkTime+phase)*.55*gaitBlend+(i%2?Math.sin(idleTime*1.8)*.025*(1-gaitBlend):0);});
+avatar.position.y+=Math.abs(Math.sin(walkTime))*.025*gaitBlend;
 let ts=[...torches].sort((a,b)=>Math.hypot(a[0]-player.x,a[2]-player.z)-Math.hypot(b[0]-player.x,b[2]-player.z));
 lights.forEach((l,i)=>{let t=ts[i];
 l.intensity=t&&night()?3:0;
@@ -1013,7 +1017,7 @@ refreshApp();requestAnimationFrame(()=>{$('splash').classList.add('ready');$('sp
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?hotbar=earthy-v3', {scope: './', updateViaCache: 'none'}).catch(function (error) {
+    navigator.serviceWorker.register('./sw.js?controls=walnut-analog-v4', {scope: './', updateViaCache: 'none'}).catch(function (error) {
       console.warn('Offline tayari nahin ho saki:', error);
     });
   });
