@@ -150,6 +150,34 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 #joy:before{content:'';display:block;position:absolute;inset:7px;border:2px solid #1d120c;border-radius:50%;box-shadow:inset 0 2px 8px #000b,0 1px #b47c4944;pointer-events:none}
 #knob{display:block;position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border:2px solid #895b39;border-radius:50%;background:repeating-linear-gradient(22deg,#b8874c14 0 2px,#1e100b1c 3px 6px),radial-gradient(ellipse at 32% 24%,#996740,#684029 44%,#3a2318 85%);box-shadow:inset 0 2px 3px #e4b47c99,inset -4px -5px 9px #1c100b88,0 5px 8px #000a;pointer-events:none;will-change:transform}
 #joy.resting #knob{transition:transform .1s ease-out}#joy.engaged{box-shadow:inset 0 2px 3px #d5a16c80,inset 0 -3px 5px #160c08,0 3px 5px #0008,0 0 14px #80c15455}
+
+/* Responsive touch controls v6: keep walnut/moss styling and desktop rules. */
+@media(pointer:coarse),(max-width:700px){
+ :root{--touch-bottom:calc(24px + env(safe-area-inset-bottom));--touch-slot:min(clamp(56px,8vmin,72px),calc((100dvh - 180px)/9 - 6px));--touch-dock:calc(var(--touch-slot) + 14px);--touch-action:clamp(72px,10vmin,96px);--touch-jump:clamp(84px,12vmin,112px)}
+ #joy,#joy:active{width:clamp(150px,24vmin,220px);height:clamp(150px,24vmin,220px)}
+ #knob{width:58%;height:58%;margin:0;translate:-50% -50%}
+ #joy,body:not(.survival-hud) #joy,#actions,body:not(.survival-hud) #actions{bottom:var(--touch-bottom)}
+ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(var(--touch-bottom) + 64px)}
+ #dock{right:max(8px,env(safe-area-inset-right));bottom:var(--touch-bottom);width:var(--touch-dock);max-width:var(--touch-dock);height:auto;max-height:calc(100dvh - 120px);padding:5px}
+ #hotbarCaption{font-size:10px;line-height:12px;min-height:28px;overflow-wrap:anywhere}
+ #hotbarCaption small{display:none}
+ #bar{flex:0 0 auto;gap:6px;padding:2px 0;overflow:visible}
+ #bar button{flex:0 0 var(--touch-slot);width:var(--touch-slot);min-width:0;height:var(--touch-slot);min-height:0;font-size:10px;line-height:12px}
+ #bar .swatch{width:60%;height:60%}
+ #actions,body:not(.survival-hud) #actions{right:calc(max(8px,env(safe-area-inset-right)) + var(--touch-dock) + 12px);width:var(--touch-jump);display:flex;flex-direction:column;gap:8px;align-items:center}
+ #actions #place,#actions #break{width:var(--touch-action);height:var(--touch-action)}
+ #actions #jump{width:var(--touch-jump);height:var(--touch-jump)}
+ #actions #break{order:1}#actions #jump{order:2}#actions #place{order:3}
+ #actions svg{max-width:52%;max-height:52%}
+ #gear{bottom:var(--touch-bottom);right:calc(var(--touch-dock) + 24px);width:calc(100% - var(--touch-dock) - 32px)}
+ #look{right:calc(var(--touch-dock) + 24px)}
+ @media(max-height:500px){
+ :root{--touch-slot:min(56px,calc((100dvh - 170px)/5 - 6px));--touch-dock:calc(2*var(--touch-slot) + 20px)}
+ #bar{display:grid;grid-template-columns:repeat(2,var(--touch-slot));justify-content:center}
+ #actions,body:not(.survival-hud) #actions{display:grid;width:calc(2*var(--touch-action) + 8px);grid-template-columns:repeat(2,var(--touch-action))}
+ #actions #jump{grid-area:1/1/2/3;justify-self:center}#actions #place{grid-area:2/1}#actions #break{grid-area:2/2}
+ }
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#081d19">
@@ -506,7 +534,7 @@ ly=e.clientY;
 $('look').onpointerup=$('look').onpointercancel=()=>lookId=null;
 let joyId=null,joyRect=null;
 function clearDirections(){joyId=null;stick.x=stick.y=motion.x=motion.z=0;$('knob').style.transform='';$('joy').classList.remove('engaged');$('joy').classList.add('resting');for(const k in keys)delete keys[k];}
-function joyMove(e){const r=joyRect,x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),radius=(r.width-78)/2-6,m=Math.min(radius,l),strength=Math.max(0,(m/radius-.09)/.91);stick.x=l?x/l*strength:0;stick.y=l?y/l*strength:0;$('knob').style.transform='translate('+(l?x/l*m:0)+'px,'+(l?y/l*m:0)+'px)';}
+function joyMove(e){const r=joyRect,x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),radius=Math.max(1,(r.width-$('knob').offsetWidth)/2-6),m=Math.min(radius,l),strength=Math.max(0,(m/radius-.09)/.91);stick.x=l?x/l*strength:0;stick.y=l?y/l*strength:0;$('knob').style.transform='translate('+(l?x/l*m:0)+'px,'+(l?y/l*m:0)+'px)';}
 $('joy').onpointerdown=e=>{if(joyId!==null||!running||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();joyRect=$('joy').getBoundingClientRect();joyId=e.pointerId;$('joy').classList.remove('resting');$('joy').classList.add('engaged');e.currentTarget.setPointerCapture(e.pointerId);joyMove(e);};
 $('joy').onpointermove=e=>{if(e.pointerId===joyId){e.preventDefault();joyMove(e);}};
 $('joy').onpointerup=$('joy').onpointercancel=$('joy').onlostpointercapture=e=>{if(e.pointerId===joyId)clearDirections();};
@@ -1017,7 +1045,7 @@ refreshApp();requestAnimationFrame(()=>{$('splash').classList.add('ready');$('sp
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?ui=english-v5', {scope: './', updateViaCache: 'none'}).catch(function (error) {
+    navigator.serviceWorker.register('./sw.js?ui=controls-v6', {scope: './', updateViaCache: 'none'}).catch(function (error) {
       console.warn('Could not prepare offline mode:', error);
     });
   });
