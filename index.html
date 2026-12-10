@@ -1,6 +1,6 @@
 <!-- Block Duniya - deploy refresh -->
 <!doctype html>
-<html lang="ur-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Block Duniya</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Block Duniya</title>
 <style>
 *{box-sizing:border-box;touch-action:none}body{margin:0;overflow:hidden;background:#12232b;color:#e8fff3;font:14px system-ui}canvas{display:block}button{font:inherit;color:inherit;background:#143c33;border:1px solid #64c8a0;border-radius:10px;padding:12px;touch-action:manipulation}button:active,button.sel{background:#277b59}#top{position:fixed;top:8px;left:10px;right:10px;display:flex;gap:6px;align-items:center;pointer-events:none}#top button{pointer-events:auto;padding:8px;font-size:12px}#brand{flex:1;font-weight:800}small{font-size:10px;opacity:.8}#cross{position:fixed;left:50%;top:50%;width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 2px black;pointer-events:none}#bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:5px;background:#091e22d9;border-radius:12px}#bar button{padding:0;width:34px;height:42px;border-color:#406d60;border-radius:5px;font-size:9px;position:relative}#bar button.sel{border:2px solid #b3ffd1;transform:translateY(-4px)}.swatch{display:block;width:18px;height:18px;margin:2px auto;image-rendering:pixelated}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(150deg,#061c23d9,#09291cbd);z-index:10;padding:20px}.panel{width:min(440px,100%);background:#0d292ceF;border:1px solid #45866b;border-radius:22px;padding:26px;box-shadow:0 24px 80px #0008}h1{font-size:36px;margin:0;color:#a0f9c5}p{line-height:1.65;color:#b7d4ca}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}#help{display:none}#note{position:fixed;top:56px;left:12px;right:12px;text-align:center;font-size:12px;pointer-events:none;text-shadow:0 1px 3px #000}#stats{position:fixed;left:8px;top:82px;font-size:10px;color:#c1dece;pointer-events:none}#mobile{display:none}#look{position:fixed;left:48%;right:0;top:100px;bottom:220px}#joy{position:fixed;bottom:100px;left:22px;border-radius:50%;width:112px;height:112px;background:#102b2c88;border:2px solid #a2e5bc66;padding:0}#knob{display:block;width:42px;height:42px;border-radius:50%;background:#a0eccd88;margin:33px;pointer-events:none}#actions{position:fixed;right:16px;bottom:104px;display:grid;grid-template-columns:66px 66px;gap:8px}#actions button{height:54px;padding:6px;background:#103c35c9}#jump{grid-column:1/3}#sound{font-size:11px}@media(pointer:coarse),(max-width:700px){#mobile{display:block}#brand{font-size:13px}#top{gap:4px}#top button{font-size:10px;padding:7px}#bar button{width:33px}#stats{top:78px}#look{bottom:220px}}@media(max-height:450px){#joy{bottom:65px;width:90px;height:90px}#knob{margin:22px}#actions{bottom:65px;display:flex}#actions button{height:44px}#look{top:60px;bottom:120px}}
 
@@ -154,24 +154,24 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#081d19">
 <link rel="apple-touch-icon" href="./icon-512.png">
-</head><body><div id="splash" role="status" aria-live="polite"><div><div class="emblem" aria-hidden="true"></div><h1>Block Duniya</h1><p>Apni duniya tayyar ho rahi hai…</p><div class="loadTrack" aria-hidden="true"><i></i></div></div></div>
-<div id="top"><div id="brand">BLOCK DUNIYA <small id="modeBadge">Creative</small></div><button id="cameraBtn">Camera: Upar</button><button id="quality">Low</button><button id="sound">Awaaz: band</button><button id="menu">Menu</button></div><div id="cross"></div><div id="note" role="status" aria-live="polite"></div><div id="stats"></div>
-<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Banao</button><button id="eatBtn">Khao</button></div><div id="craftPanel"></div><div id="death"><section><h1>Aap shikast ho gaye</h1><p>Samaan mehfooz hai.</p><button id="respawn">Dobara</button></section></div><div id="mobile"><div id="look" aria-label="Idhar drag se dekho"></div><div id="joy" class="resting" role="group" tabindex="0" aria-label="Chalna: drag in any direction; WASD or arrow keys"><span id="knob" aria-hidden="true"></span></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Todo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Todo</span></button><button id="place" aria-label="Rakh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Rakh</span></button></div></div><div id="dock" aria-label="Samaan"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Hara</span><small>Tap se chuno · ↔ swipe</small></div><div id="bar" aria-label="Block chuno"></div><div id="gear" aria-label="Auzaar aur seb"></div></div>
-<div id="overlay"><section class="panel"><div class="emblem" aria-hidden="true"></div><small class="eyebrow">APNI DUNIYA · APNI MARZI</small><h1>Block Duniya</h1><p class="intro">Chhoti si duniya, baray khayal.<br>Apna safar chuno aur shuru ho jao.</p><div class="modeChoices" role="group" aria-label="Khel ka mode"><button id="modeBtn" aria-pressed="false">Creative<span>Azad banao · be-hisaab blocks</span></button><button id="survivalChoice" aria-pressed="false">Survival<span>Sehat · bhook · jama karo</span></button></div><p id="modeInfo" role="status" aria-live="polite"></p><button id="start">Khelo</button><div class="row"><button id="settingsBtn">Settings</button><button id="aboutBtn">Game ke bare mein</button></div><p class="foot">BANAO · KHOJO · APNA BANAO</p></section></div>
-<div id="settingsSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden><section class="sheetCard"><h2 id="settingsTitle">Settings</h2><div class="settingRow"><label for="appQuality">Tasveer ki quality<br><small>Low: phone par halka</small></label><button id="appQuality" role="switch" aria-checked="false">Low</button></div><div class="settingRow"><label for="sensitivity">Camera ki raftaar</label><input id="sensitivity" type="range" min="50" max="150" step="10" value="100" aria-label="Camera ki raftaar"></div><p id="saveInfo" role="status"></p><p>Duniya isi browser mein khud save hoti hai. Browser data saaf karne se save mit sakti hai.</p><button id="new" class="danger">Naya game</button><button class="closeSheet">Wapas</button></section></div>
-<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">Game ke bare mein</h2><p>Block Duniya — apni chhoti duniya mein banao aur khojo. Tamam block art aur naqsh code se banay gaye hain.</p><button id="helpBtn">Madad dikhao / chhupao</button><p id="help">Baen lakri joystick ko drag karke chalo, daen drag se camera ghumao aur upar/neechay dekho. Jump se chhalang, Todo se toro, Rakh se block rakho. Neechay samaan chuno. Camera se Upar / Aankh. Survival mein Banao aur Khao istemal karo. Desktop: WASD, Space, Q / E; Esc se mouse azad.</p><button class="closeSheet">Wapas</button></section></div>
+</head><body><div id="splash" role="status" aria-live="polite"><div><div class="emblem" aria-hidden="true"></div><h1>Block Duniya</h1><p>Getting your world ready…</p><div class="loadTrack" aria-hidden="true"><i></i></div></div></div>
+<div id="top"><div id="brand">BLOCK DUNIYA <small id="modeBadge">Creative</small></div><button id="cameraBtn">Camera: Overhead</button><button id="quality">Low</button><button id="sound">Sound: off</button><button id="menu">Menu</button></div><div id="cross"></div><div id="note" role="status" aria-live="polite"></div><div id="stats"></div>
+<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Craft</button><button id="eatBtn">Eat</button></div><div id="craftPanel"></div><div id="death"><section><h1>You were defeated</h1><p>Your items are safe.</p><button id="respawn">Respawn</button></section></div><div id="mobile"><div id="look" aria-label="Drag here to look around"></div><div id="joy" class="resting" role="group" tabindex="0" aria-label="Move: drag in any direction; WASD or arrow keys"><span id="knob" aria-hidden="true"></span></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Break"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Break</span></button><button id="place" aria-label="Place"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Place</span></button></div></div><div id="dock" aria-label="Inventory"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Grass</span><small>Tap to select · ↔ swipe</small></div><div id="bar" aria-label="Select a block"></div><div id="gear" aria-label="Tools and apples"></div></div>
+<div id="overlay"><section class="panel"><div class="emblem" aria-hidden="true"></div><small class="eyebrow">YOUR WORLD · YOUR WAY</small><h1>Block Duniya</h1><p class="intro">Small world, big ideas.<br>Choose your adventure and start playing.</p><div class="modeChoices" role="group" aria-label="Game mode"><button id="modeBtn" aria-pressed="false">Creative<span>Build freely · unlimited blocks</span></button><button id="survivalChoice" aria-pressed="false">Survival<span>Health · hunger · gather resources</span></button></div><p id="modeInfo" role="status" aria-live="polite"></p><button id="start">Play</button><div class="row"><button id="settingsBtn">Settings</button><button id="aboutBtn">About the game</button></div><p class="foot">BUILD · EXPLORE · MAKE IT YOURS</p></section></div>
+<div id="settingsSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden><section class="sheetCard"><h2 id="settingsTitle">Settings</h2><div class="settingRow"><label for="appQuality">Graphics quality<br><small>Low: easier on phones</small></label><button id="appQuality" role="switch" aria-checked="false">Low</button></div><div class="settingRow"><label for="sensitivity">Camera sensitivity</label><input id="sensitivity" type="range" min="50" max="150" step="10" value="100" aria-label="Camera sensitivity"></div><p id="saveInfo" role="status"></p><p>Your world saves automatically in this browser. Clearing browser data may delete your save.</p><button id="new" class="danger">New game</button><button class="closeSheet">Back</button></section></div>
+<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">About the game</h2><p>Block Duniya — build and explore your own little world. All block art and textures are made with code.</p><button id="helpBtn">Show / hide help</button><p id="help">Drag the left joystick to move. Drag on the right to look around, up and down. Jump to hop, Break to mine, Place to build. Select items below. Camera switches Overhead / First-person views. In Survival, use Craft and Eat. Desktop: WASD to move, Space to jump, Q to break / E to place; Esc releases the mouse.</p><button class="closeSheet">Back</button></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js"></script>
 <script>
 requestAnimationFrame(()=>{setTimeout(()=>{
 'use strict';
 // Single-file learning project: terrain -> exposed chunk faces -> fixed-step physics.
 const $=id=>document.getElementById(id), W=320,H=48,C=16, KEY='block-duniya-phase1';
-const names=['Hara','Mitti','Pathar','Cobble','Takhtay','Lakri','Pattay','Rait','Sheesha','Koyla pathar','Loha pathar'];
+const names=['Grass','Dirt','Stone','Cobble','Planks','Wood','Leaves','Sand','Glass','Coal ore','Iron ore'];
 let seed=(Math.random()*2147483647)|0, diff={}, saved=null, warning='', running=false, selected=1, low=true, muted=true, audio;
 try{saved=JSON.parse(localStorage.getItem(KEY));
 if(saved&&Number.isInteger(saved.seed)&&saved.diff&&typeof saved.diff==='object'){seed=saved.seed;
 diff=saved.diff;
-}}catch(e){warning='Save nahin khul saka; browser storage check karo.';
+}}catch(e){warning='Could not load your save; check browser storage.';
 }
 let world=new Uint8Array(W*W*H),base, meshes=new Map(), dirty=new Set(), wanted=new Set();
 const idx=(x,y,z)=>x+W*(z+W*y), inside=(x,y,z)=>x>=0&&z>=0&&y>=0&&x<W&&z<W&&y<H;
@@ -243,7 +243,7 @@ generate();
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.08,150);
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});
-}catch(e){$('note').textContent='WebGL nahin chala. Chrome update karke dobara kholo.';
+}catch(e){$('note').textContent='WebGL could not start. Update Chrome and reopen the game.';
 throw e;
 }
 renderer.setPixelRatio(1);
@@ -383,13 +383,13 @@ if(saved&&Array.isArray(saved.pos)&&saved.pos.length===3&&saved.pos.every(Number
 if(x>=.31&&x<W-.31&&z>=.31&&z<W-.31&&y>=1&&y<H-2&&!collides(x,y,z))Object.assign(player,{x,y,z});
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({seed,diff,pos:[player.x,player.y,player.z],mode,inv,hp,hunger,torches,elapsed,phase:4,worldWidth:W,crops,goats:goats.map(a=>({x:a.g.position.x,z:a.g.position.z,hp:a.hp})),farmTime}));
-if(!warning)$('note').textContent='Duniya save ho gayi';
-}catch(e){warning='Save ki jagah kam hai. Purani save abhi mehfooz hai.';
+if(!warning)$('note').textContent='World saved';
+}catch(e){warning='Not enough space to save. Your previous save is safe.';
 $('note').textContent=warning;
 }}
 function edit(x,y,z,b){if(!inside(x,y,z)||y===0)return false;
 let i=idx(x,y,z);
-if(!(i in diff)&&Object.keys(diff).length>=30000){warning='30 hazaar tabdeeliyan ho gayin - Naya se nayi duniya banao.';
+if(!(i in diff)&&Object.keys(diff).length>=30000){warning='30,000 changes reached - use New game to create a new world.';
 $('note').textContent=warning;
 return false;
 }world[i]=b;
@@ -439,7 +439,7 @@ z+=n[2];
 if(x<player.x+.3&&x+1>player.x-.3&&z<player.z+.3&&z+1>player.z-.3&&y<player.y+1.8&&y+1>player.y)return false;
 }let ok=edit(x,y,z,place?selected:0);
 if(ok){beep();
-$('note').textContent=place?names[selected-1]+' rakha':'Block tora';
+$('note').textContent=place?names[selected-1]+' placed':'Block broken';
 }return ok;
 }
 const keys={},stick={x:0,y:0},motion={x:0,z:0,speed:0,heading:0};
@@ -523,7 +523,7 @@ for(const [id,run] of [['jump',jump],['break',()=>action(false)],['place',()=>ac
   $(id).onclick=e=>{if(e.detail===0)run();}; // Keyboard / assistive activation only; no duplicate touch click.
 }
 $('sound').onclick=()=>{muted=!muted;
-$('sound').textContent='Awaaz: '+(muted?'band':'on');
+$('sound').textContent='Sound: '+(muted?'off':'on');
 beep();
 };
 $('quality').onclick=()=>{low=!low;
@@ -544,7 +544,7 @@ $('start').onclick=()=>{running=true;
 $('overlay').style.display='none';
 if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.();
 };
-$('new').onclick=()=>{if(!confirm('Purani duniya mita kar nayi banayen?'))return;
+$('new').onclick=()=>{if(!confirm('Delete the old world and create a new one?'))return;
 seed=(Math.random()*2147483647)|0;
 diff={};
 warning='';
@@ -557,7 +557,7 @@ Object.assign(player,{x:96.5,y:height(96,96)+1.01,z:96.5,vy:0});
 yaw=pitch=0;
 stream(true);
 save();
-$('note').textContent='Nayi duniya tayyar. Khelo dabao.';
+$('note').textContent='New world ready. Press Play.';
 };
 // Nine-minute sky cycle. Unlit square sun/moon; no shadows or post-processing.
 const sun=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({color:0xffe5a2,fog:false})),moon=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({color:0xcbdcf1,fog:false}));
@@ -626,8 +626,8 @@ for(let t of torches){part(torchGroup,woodMat,t[0]+.5,t[1]+.3,t[2]+.5,.12,.6,.12
 part(torchGroup,torchMat,t[0]+.5,t[1]+.65,t[2]+.5,.22,.22,.22);
 }}
 drawTorches();
-const recipes=[['Takhtay',{'6':1},'5',4],['Danday',{'5':2},'stick',4],['Lakri kudaal',{'5':3,stick:2},'wp',1],['Lakri talwar',{'5':2,stick:1},'ws',1],['Pathar kudaal',{'3':3,stick:2},'sp',1],['Pathar talwar',{'3':2,stick:1},'ss',1],['Mashaal',{stick:1},'torch',4],['Lohe ki kudaal',{iron:3,stick:2},'ip',1],['Lohe ki talwar',{iron:2,stick:1},'is',1],['Roti',{wheat:3},'bread',1]];
-const itemNames={stick:'Danda',wp:'Lakri kudaal',ws:'Lakri talwar',sp:'Pathar kudaal',ss:'Pathar talwar',torch:'Mashaal',apple:'Seb',coal:'Koyla',iron:'Loha pathar',ip:'Lohe ki kudaal',is:'Lohe ki talwar',seed:'Beej',wheat:'Gandum',bread:'Roti',meat:'Gosht'};
+const recipes=[['Planks',{'6':1},'5',4],['Sticks',{'5':2},'stick',4],['Wooden pickaxe',{'5':3,stick:2},'wp',1],['Wooden sword',{'5':2,stick:1},'ws',1],['Stone pickaxe',{'3':3,stick:2},'sp',1],['Stone sword',{'3':2,stick:1},'ss',1],['Torch',{stick:1},'torch',4],['Iron pickaxe',{iron:3,stick:2},'ip',1],['Iron sword',{iron:2,stick:1},'is',1],['Bread',{wheat:3},'bread',1]];
+const itemNames={stick:'Stick',wp:'Wooden pickaxe',ws:'Wooden sword',sp:'Stone pickaxe',ss:'Stone sword',torch:'Torch',apple:'Apple',coal:'Coal',iron:'Iron ore',ip:'Iron pickaxe',is:'Iron sword',seed:'Seeds',wheat:'Wheat',bread:'Bread',meat:'Meat'};
 function label(k){return itemNames[k]||names[Number(k)-1]||k;
 }
 function add(k,n=1){inv[k]=Math.max(0,(inv[k]||0)+n);
@@ -635,18 +635,18 @@ ui();
 }
 function eat(){if(mode!=='survival'||!running||hunger>=20)return;
 let k=['bread','meat','apple'].includes(tool)&&inv[tool]>0?tool:['bread','meat','apple'].find(k=>inv[k]>0);
-if(k){add(k,-1);hunger=Math.min(20,hunger+({bread:16,meat:12,apple:6}[k]));ui();}else $('note').textContent='Khana chahiye';
+if(k){add(k,-1);hunger=Math.min(20,hunger+({bread:16,meat:12,apple:6}[k]));ui();}else $('note').textContent='You need food';
 }
 function craft(i){let r=recipes[i];
 if(Object.entries(r[1]).every(([k,v])=>(inv[k]||0)>=v)){for(let [k,v]of Object.entries(r[1]))add(k,-v);
 add(r[2],r[3]);
-$('note').textContent=r[0]+' tayyar';
+$('note').textContent=r[0]+' ready';
 craftPanel();
 }}
 function craftPanel(){let p=$('craftPanel');
 p.replaceChildren();
 let title=document.createElement('h2');
-title.textContent='Banao aur chuno';
+title.textContent='Craft and select';
 p.append(title);
 recipes.forEach((r,i)=>{let b=document.createElement('button');
 b.innerHTML='<i class="itemIcon"></i>'+Object.entries(r[1]).map(([k,v])=>v+' '+label(k)).join(' + ')+' -> '+r[3]+' '+r[0];
@@ -658,12 +658,12 @@ for(let k of Object.keys(itemNames)){let b=document.createElement('button');
 b.textContent=label(k)+': '+(inv[k]||0);
 b.onclick=()=>{if(['apple','bread','meat'].includes(k)){tool=k;eat();
 }else if(inv[k]){tool=k;
-$('note').textContent=label(k)+' chuna';
+$('note').textContent=label(k)+' selected';
 }p.style.display='none';
 };
 p.append(b);
 }let close=document.createElement('button');
-close.textContent='Band';
+close.textContent='Close';
 close.onclick=()=>p.style.display='none';
 p.append(close);
 }
@@ -671,14 +671,14 @@ function ui(){let s=mode==='survival';
 document.body.classList.toggle('survival-hud',s);
 $('vitals').style.display=s?'block':'none';
 $('craftBtn').style.display=$('eatBtn').style.display=s?'block':'none';
-$('vitals').innerHTML='<div aria-label="Sehat '+hp.toFixed(0)+' / 20">'+Array.from({length:10},(_,i)=>'<i class="heart '+(hp>i*2?'full':'')+'"></i>').join('')+'</div><div aria-label="Bhook '+hunger.toFixed(0)+' / 20">'+Array.from({length:10},(_,i)=>'<i class="food '+(hunger>i*2?'full':'')+'"></i>').join('')+'</div>';
+$('vitals').innerHTML='<div aria-label="Health '+hp.toFixed(0)+' / 20">'+Array.from({length:10},(_,i)=>'<i class="heart '+(hp>i*2?'full':'')+'"></i>').join('')+'</div><div aria-label="Hunger '+hunger.toFixed(0)+' / 20">'+Array.from({length:10},(_,i)=>'<i class="food '+(hunger>i*2?'full':'')+'"></i>').join('')+'</div>';
 $('modeBtn').classList.toggle('sel',!s);
 $('survivalChoice').classList.toggle('sel',s);
 $('modeBtn').setAttribute('aria-pressed',String(!s));
 $('survivalChoice').setAttribute('aria-pressed',String(s));
 $('modeBadge').textContent=s?'Survival':'Creative';
-$('start').textContent=(s?'Survival':'Creative')+' Khelo';
-$('modeInfo').textContent=s?'Survival chuna: blocks jama karo, Banao se crafting; sehat aur bhook ka khayal rakho.':'Creative chuna: saare blocks muft; sehat aur bhook nahin ghatti. Aur blocks ke liye neeche swipe karo.';
+$('start').textContent=(s?'Survival':'Creative')+' Play';
+$('modeInfo').textContent=s?'Survival selected: gather blocks and use Craft; watch your health and hunger.':'Creative selected: unlimited blocks; no health or hunger loss. Swipe below for more blocks.';
 $('gear').style.display=s?'flex':'none';
 for(let e of $('gear').children)e.textContent=label(e.dataset.k)+' '+(inv[e.dataset.k]||0);
 [...$('bar').children].forEach((b,i)=>{b.lastChild.textContent=s?(inv[i+1]||0):i+1;
@@ -805,13 +805,13 @@ add('torch',-1);
 drawTorches();
 return true;
 }
-if(mode==='survival'&&place&&!(inv[selected]>0)){$('note').textContent='Yeh block jama karo';
+if(mode==='survival'&&place&&!(inv[selected]>0)){$('note').textContent='Gather this block first';
 return false;
 }
 if(mode==='survival'&&!place&&(b===3||b>=10)){
-if(b===10&&!['wp','sp','ip'].includes(tool)||b===11&&!['sp','ip'].includes(tool)){$('note').textContent=b===10?'Lakri kudaal chahiye':'Pathar kudaal chahiye';return false;}
+if(b===10&&!['wp','sp','ip'].includes(tool)||b===11&&!['sp','ip'].includes(tool)){$('note').textContent=b===10?'You need a wooden pickaxe':'You need a stone pickaxe';return false;}
 let delay=tool==='ip'?100:tool==='sp'?160:tool==='wp'?300:1300;
-if(performance.now()-mineAt<delay){$('note').textContent='Pathar ke liye kudaal tez hai';
+if(performance.now()-mineAt<delay){$('note').textContent='A pickaxe mines stone faster';
 return false;
 }mineAt=performance.now();
 }
@@ -829,7 +829,7 @@ select=function(b){tool='';
 oldSelect(b);
 };
 $('cameraBtn').onclick=()=>{upper=!upper;followYaw=yaw;
-$('cameraBtn').textContent='Camera: '+(upper?'Upar':'Aankh');
+$('cameraBtn').textContent='Camera: '+(upper?'Overhead':'First-person');
 };
 function chooseMode(v){if(v!=='creative'&&v!=='survival')return;
 mode=v;
@@ -866,7 +866,7 @@ for(let k of ['wp','ws','sp','ss','torch','apple']){let b=document.createElement
 b.dataset.k=k;
 b.onclick=()=>{if(k==='apple')eat();
 else if(inv[k]>0){tool=k;
-$('note').textContent=label(k)+' chuna';
+$('note').textContent=label(k)+' selected';
 }};
 $('gear').append(b);
 }ui();
@@ -985,7 +985,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){save();
 for(let k in keys)delete keys[k];
 stick.x=stick.y=0;
 }});
-$('note').textContent=warning||'Khelo dabao - apni duniya banao';
+$('note').textContent=warning||'Press Play - build your world';
 // Read-only diagnostics and tiny test hooks, useful while learning / profiling.
 window.BD4={worldSize:W,biome:(x,z)=>x<192&&z<192?'Grassland':z>=224?'Barf':x>=208?'Registan':'Grassland',cell:(x,y,z)=>base[idx(x,y,z)],camera:()=>camera.position.toArray()};
 window.BD3={state:()=>({zoom,yaw,crops:crops.map(c=>({...c})),farmTime,goats:goats.map(a=>({x:a.g.position.x,z:a.g.position.z,hp:a.hp})),foes:foes.map(a=>({kind:a.kind,hp:a.hp,fuse:a.fuse})),arrows:arrows.length}),makeGoat,makeFoe,cropStage,phaseThree,shoot,blast};
@@ -1001,7 +1001,7 @@ let appSensitivity=1;
 try{const p=JSON.parse(localStorage.getItem('bd-app-settings')||'{}');appSensitivity=Math.max(.5,Math.min(1.5,Number(p.sensitivity)||1));if(p.high===true)$('quality').click();}catch(e){}
 const oldLook=look;look=function(dx,dy){oldLook(dx*appSensitivity,dy*appSensitivity);};
 function rememberApp(){try{localStorage.setItem('bd-app-settings',JSON.stringify({high:!low,sensitivity:appSensitivity}));}catch(e){}}
-function refreshApp(){ $('appQuality').textContent=low?'Low':'High';$('appQuality').setAttribute('aria-checked',String(!low));$('sensitivity').value=Math.round(appSensitivity*100);let data;try{data=JSON.parse(localStorage.getItem(KEY));}catch(e){}$('saveInfo').textContent=data?'Save mojood hai · '+Object.keys(data.diff||{}).length+' block tabdeeliyan':'Abhi save nahin · khel shuru karne ke baad khud save hogi.';}
+function refreshApp(){ $('appQuality').textContent=low?'Low':'High';$('appQuality').setAttribute('aria-checked',String(!low));$('sensitivity').value=Math.round(appSensitivity*100);let data;try{data=JSON.parse(localStorage.getItem(KEY));}catch(e){}$('saveInfo').textContent=data?'Saved world · '+Object.keys(data.diff||{}).length+' block changes':'No save yet · saves automatically after you start playing.';}
 const qualityClick=$('quality').onclick;$('quality').onclick=()=>{qualityClick();refreshApp();rememberApp();};
 $('appQuality').onclick=()=>$('quality').click();$('sensitivity').oninput=e=>{appSensitivity=Number(e.target.value)/100;rememberApp();};
 let returnFocus=null;
@@ -1017,8 +1017,8 @@ refreshApp();requestAnimationFrame(()=>{$('splash').classList.add('ready');$('sp
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?controls=walnut-analog-v4', {scope: './', updateViaCache: 'none'}).catch(function (error) {
-      console.warn('Offline tayari nahin ho saki:', error);
+    navigator.serviceWorker.register('./sw.js?ui=english-v5', {scope: './', updateViaCache: 'none'}).catch(function (error) {
+      console.warn('Could not prepare offline mode:', error);
     });
   });
 }
