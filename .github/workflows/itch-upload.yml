@@ -1,0 +1,33 @@
+name: Upload to itch.io
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify unchanged live build and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://mohdsohailbaig786-lab.github.io/block-duniya/index.html -o /tmp/live-index.html
+          curl -fsSL https://mohdsohailbaig786-lab.github.io/block-duniya/sw.js -o /tmp/live-sw.js
+          cmp index.html /tmp/live-index.html
+          cmp sw.js /tmp/live-sw.js
+          zip -j block-duniya.zip index.html sw.js
+          unzip -l block-duniya.zip
+          test $(stat -c%s block-duniya.zip) -lt 100000000
+      - name: Install butler
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default -o /tmp/butler.zip
+          mkdir -p /tmp/butler
+          unzip -q /tmp/butler.zip -d /tmp/butler
+          chmod +x /tmp/butler/butler
+      - name: Push HTML build
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH_API_KEY }}
+        run: /tmp/butler/butler push block-duniya.zip mohdsohailbaig/block-duniya:html
