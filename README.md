@@ -2,7 +2,7 @@
 
 A small block-building game that runs in the browser. Build your own world in
 Creative mode, or gather, craft and survive in Survival mode with a goal of
-making an Iron Sword.
+making a Forge Blade.
 
 Play it here: https://mohdsohailbaig786-lab.github.io/block-duniya/
 
