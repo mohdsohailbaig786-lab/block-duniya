@@ -186,6 +186,13 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 #stats[hidden]{display:none}
 #death button,#win button{display:block;width:min(260px,100%);margin:10px auto 0}
 #death button.secondary,#win button.secondary{background:#0d2a22}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.guide div{background:#0d2a22;border:1px solid #6ab993;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:#e4fbef}
+.guide b{display:block;margin-top:4px}.guide small{display:block;font-size:11px;color:#a9d8bf;margin-top:2px}
+.guide i{display:block;width:34px;height:34px;margin:0 auto;border-radius:8px}
+.g-move{border-radius:50%!important;background:radial-gradient(circle,#8cba45 35%,#2c4a2a 37%)}
+.g-break{background:linear-gradient(135deg,#bac2c3 0 40%,#ae7b42 40%)}
+.g-place{background:linear-gradient(#89bb45 0 50%,#a2793e 50%)}
 @media(min-width:701px){#goal{font-size:12px}}
 @media(max-width:700px) and (min-height:451px){#vitals{left:10px;top:112px}#survivalButtons{left:auto;right:10px;top:112px;bottom:auto;flex-direction:row}#goal{display:block;position:fixed;left:10px;right:10px;top:166px;font-size:11px;pointer-events:none;text-shadow:0 1px 3px #000}#note{top:200px}}
 </style>
@@ -196,12 +203,12 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 </head><body><div id="splash" role="status" aria-live="polite"><div><div class="emblem" aria-hidden="true"></div><h1>Block Duniya</h1><p>Getting your world ready…</p><div class="loadTrack" aria-hidden="true"><i></i></div></div></div>
 <div id="top"><div id="brand">BLOCK DUNIYA <small id="modeBadge">Creative</small><small id="goal" aria-live="polite"></small></div><button id="cameraBtn">Camera: Overhead</button><button id="quality">Low</button><button id="sound">Sound: off</button><button id="menu">Menu</button></div><div id="cross"></div><div id="note" role="status" aria-live="polite"></div><div id="stats" hidden></div><div id="coach" hidden><p id="coachText"></p><button id="coachOk">Got it</button></div>
-<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Craft</button><button id="eatBtn">Eat</button></div><div id="craftPanel"></div><div id="death"><section><h1>You were defeated</h1><p>Your items are safe.</p><button id="respawn">Respawn</button><button id="toTitleDeath" class="secondary">Title screen</button></section></div><div id="win"><section><h1>You won Survival!</h1><p>You forged an Iron Sword. Keep exploring, building or farming.</p><button id="keepPlay">Keep playing</button><button id="toTitleWin" class="secondary">Title screen</button></section></div><div id="mobile"><div id="look" aria-label="Drag here to look around"></div><div id="joy" class="resting" role="group" tabindex="0" aria-label="Move: drag in any direction; WASD or arrow keys"><span id="knob" aria-hidden="true"></span></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Break"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Break</span></button><button id="place" aria-label="Place"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Place</span></button></div></div><div id="dock" aria-label="Inventory"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Grass</span><small>Tap to select · ↔ swipe</small></div><div id="bar" aria-label="Select a block"></div><div id="gear" aria-label="Tools and apples"></div></div>
-<div id="overlay"><section class="panel"><div class="emblem" aria-hidden="true"></div><small class="eyebrow">YOUR WORLD · YOUR WAY</small><h1>Block Duniya</h1><p class="intro">Small world, big ideas.<br>Choose your adventure and start playing.</p><div class="modeChoices" role="group" aria-label="Game mode"><button id="modeBtn" aria-pressed="false">Creative<span>Build freely · unlimited blocks</span></button><button id="survivalChoice" aria-pressed="false">Survival<span>Health · hunger · gather resources</span></button></div><p id="modeInfo" role="status" aria-live="polite"></p><button id="start">Play</button><div class="row"><button id="settingsBtn">Settings</button><button id="aboutBtn">About the game</button></div><p class="foot">BUILD · EXPLORE · MAKE IT YOURS</p></section></div>
+<div id="vitals"></div><div id="survivalButtons"><button id="craftBtn">Craft</button><button id="eatBtn">Eat</button></div><div id="craftPanel"></div><div id="death"><section><h1>You ran out of health</h1><p>Your items are safe. Respawn to try again.</p><button id="respawn">Respawn</button><button id="toTitleDeath" class="secondary">Title screen</button></section></div><div id="win"><section><h1>You won Survival!</h1><p>You made an Iron Sword. Keep playing, build or explore.</p><button id="keepPlay">Keep playing</button><button id="toTitleWin" class="secondary">Title screen</button></section></div><div id="mobile"><div id="look" aria-label="Drag here to look around"></div><div id="joy" class="resting" role="group" tabindex="0" aria-label="Move: drag in any direction; WASD or arrow keys"><span id="knob" aria-hidden="true"></span></div><div id="actions"><button id="jump" aria-label="Jump"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 3l16 15-10-1v20H14V17z" fill="#8cba45" stroke="#b4d36c"/><path d="m20 6 12 10-9-1v19h-6V14l-9 2z" fill="#a1c354" stroke="none"/><path d="m17 12 3-3 3 3-3 2zM19 22h3v3h-3zM17 29h3v3h-3z" fill="#6d9938" stroke="none"/></svg><span>JUMP</span></button><button id="break" aria-label="Break"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 37-5-4L27 4l5 4z" fill="#ae7b42"/><path d="m6 33 3 2L29 8l-2-1z" fill="#dfaf67" stroke="none"/><path d="M3 8Q20-1 36 14l1 8Q22 8 3 12z" fill="#bac2c3"/><path d="M4 9Q20 3 34 14Q19 6 4 11z" fill="#e0e4dc" stroke="none"/><path d="m22 5 8 4-4 7-8-5z" fill="#9ca7a5"/><path d="m22 5 4 6 4-2z" fill="#e6e7d9" stroke="none"/></svg><span>Break</span></button><button id="place" aria-label="Place"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 27 13-7 13 7-13 7z" fill="#89bb45"/><path d="m7 27 13 7v12L7 39z" fill="#a2793e"/><path d="m20 34 13-7v12l-13 7z" fill="#6b4c2c"/><path d="m7 27 13 7v5l-5-3v-3l-4-2v4l-4-2zm13 7 13-7v6l-5 3v-4l-4 2v5l-4 2z" fill="#659a31" stroke="none"/><path d="m45 7-8-5-13 8-8 11q-2 4 1 5t5-3l4-5 3 1-2 9q0 4 3 4l7-10 7-4z" fill="#ddab71"/><path d="m38 2 7 5-2 12-5-3z" fill="#825032"/><path d="m26 13 9-4-5 8" fill="#edc38b" stroke="#ad794b"/></svg><span>Place</span></button></div></div><div id="dock" aria-label="Inventory"><div id="hotbarCaption"><span id="hotbarName" aria-live="polite">Grass</span><small>Tap a block to pick it · swipe for more</small></div><div id="bar" aria-label="Select a block"></div><div id="gear" aria-label="Tools and apples"></div></div>
+<div id="overlay"><section class="panel"><div class="emblem" aria-hidden="true"></div><small class="eyebrow">YOUR WORLD · YOUR WAY</small><h1>Block Duniya</h1><p class="intro">Build your own small world.<br>Pick a mode, then press Play.</p><div class="modeChoices" role="group" aria-label="Game mode"><button id="modeBtn" aria-pressed="false">Creative<span>Build anything. Nothing can hurt you.</span></button><button id="survivalChoice" aria-pressed="false">Survival<span>Gather, craft and survive. Goal: Iron Sword.</span></button></div><p id="modeInfo" role="status" aria-live="polite"></p><button id="start">Play</button><div class="row"><button id="settingsBtn">Settings</button><button id="aboutBtn">About the game</button></div><p class="foot">BUILD · EXPLORE · MAKE IT YOURS</p></section></div>
 <div id="settingsSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden><section class="sheetCard"><h2 id="settingsTitle">Settings</h2><div class="settingRow"><label for="appQuality">Graphics quality<br><small>Low: easier on phones</small></label><button id="appQuality" role="switch" aria-checked="false">Low</button></div><div class="settingRow"><label for="sensitivity">Camera sensitivity</label><input id="sensitivity" type="range" min="50" max="150" step="10" value="100" aria-label="Camera sensitivity"></div><p id="saveInfo" role="status"></p><p>Your world saves automatically in this browser. Clearing browser data may delete your save.</p><button id="new" class="danger">New game</button><button class="closeSheet">Back</button></section></div>
-<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">About the game</h2><p>Block Duniya — build and explore your own little world. All block art and textures are made with code.</p><button id="helpBtn">Show / hide help</button><p id="help">Drag the left joystick to move. Drag on the right to look around, up and down. Jump to hop, Break to mine, Place to build. Select items below. Camera switches Overhead / First-person views. In Survival, use Craft and Eat. Survival goal: mine iron ore, then craft an Iron Sword to win (you can keep playing after). Creative has no goal, so build freely. Desktop: WASD to move, Space to jump, Q to break / E to place; Esc releases the mouse.</p><button class="closeSheet">Back</button></section></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js"></script>
-<script>
+<div id="aboutSheet" class="appSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden><section class="sheetCard"><h2 id="aboutTitle">About the game</h2><p>Block Duniya — build and explore your own little world. All block art and textures are made with code.</p><div class="guide" aria-hidden="true"><div><i class="g-move"></i><b>Move</b><small>Left circle</small></div><div><i class="g-break"></i><b>Break</b><small>Mine what you look at</small></div><div><i class="g-place"></i><b>Place</b><small>Build next to it</small></div></div><button id="helpBtn">Show / hide help</button><p id="help">Move: drag the left circle (phone) or use WASD (computer).<br>Look: drag the right side (phone) or move the mouse (computer).<br>Break a block to mine it. Place a block to build.<br>Survival: keep health and food up. Mine iron ore, then craft an Iron Sword to win. You can keep playing after you win.<br>Creative: no goal and nothing can hurt you. Build anything.<br>Desktop: Space to jump, Q to break, E to place, Esc to free the mouse.</p><button class="closeSheet">Back</button></section></div>
+<script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.module.min.js';
 requestAnimationFrame(()=>{setTimeout(async()=>{
 'use strict';
 // Initialize cloud saves before any world is generated or loaded.
@@ -223,7 +230,8 @@ if (!worldStorage) worldStorage = window.localStorage;
 // Single-file learning project: terrain -> exposed chunk faces -> fixed-step physics.
 const $=id=>document.getElementById(id), W=320,H=48,C=16, KEY='block-duniya-phase1';
 const names=['Grass','Dirt','Stone','Cobble','Planks','Wood','Leaves','Sand','Glass','Coal ore','Iron ore'];
-let seed=(Math.random()*2147483647)|0, diff={}, saved=null, warning='', running=false, selected=1, low=true, muted=true, audio;
+const DEBUG=/[?&]debug(&|$)/.test(location.search);
+let seed=(Math.random()*2147483647)|0, diff={}, diffN=-1, saved=null, warning='', running=false, selected=1, low=true, muted=true, audio;
 // Report only real gameplay transitions after initialization and world readiness.
 let gameplayActive = false;
 // The SDK throttles start/stop calls to one per second, so quick changes are queued and only the latest state is sent.
@@ -249,7 +257,7 @@ function syncGameplay(active = running && !document.hidden) {
 window.addEventListener('pagehide', () => syncGameplay(false));
 try{saved=JSON.parse(worldStorage.getItem(KEY));
 if(saved&&Number.isInteger(saved.seed)&&saved.diff&&typeof saved.diff==='object'){seed=saved.seed;
-diff=saved.diff;
+diff=saved.diff;diffN=-1;
 }}catch(e){warning='Could not load your save; check browser storage.';
 }
 let world=new Uint8Array(W*W*H),base, meshes=new Map(), dirty=new Set(), wanted=new Set();
@@ -316,7 +324,7 @@ for(const k of Object.keys(diff).slice(0,30000)){let i=Number(k),v=diff[k];
 if(!saved?.worldWidth&&Number.isInteger(i)){let x=i%192,z=Math.floor(i/192)%192,y=Math.floor(i/(192*192));i=idx(x,y,z);}
 if(Number.isInteger(i)&&i>=0&&i<world.length&&Number.isInteger(v)&&v>=0&&v<=17){world[i]=v;
 clean[i]=v;
-}}diff=clean;
+}}diff=clean;diffN=-1;
 }
 generate();
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.08,150);
@@ -468,12 +476,13 @@ $('note').textContent=warning;
 }}
 function edit(x,y,z,b){if(!inside(x,y,z)||y===0)return false;
 let i=idx(x,y,z);
-if(!(i in diff)&&Object.keys(diff).length>=30000){warning='30,000 changes reached - use New game to create a new world.';
+if(diffN<0)diffN=Object.keys(diff).length;
+if(!(i in diff)&&diffN>=30000){warning='30,000 changes reached - use New game to create a new world.';
 $('note').textContent=warning;
 return false;
 }world[i]=b;
-if(b===base[i])delete diff[i];
-else diff[i]=b;
+if(b===base[i]){if(i in diff){delete diff[i];diffN--;}}
+else{if(!(i in diff))diffN++;diff[i]=b;}
 for(const [dx,dz]of [[0,0],[-1,0],[1,0],[0,-1],[0,1]]){let k=Math.floor((x+dx)/16)+','+Math.floor((z+dz)/16);
 if(wanted.has(k))dirty.add(k);
 }return true;
@@ -594,16 +603,6 @@ if(document.pointerLockElement){action(e.button===2);
 });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 let lookId=null,lx,ly;
-$('look').onpointerdown=e=>{lookId=e.pointerId;
-lx=e.clientX;
-ly=e.clientY;
-e.target.setPointerCapture(e.pointerId);
-};
-$('look').onpointermove=e=>{if(e.pointerId===lookId&&running){look(e.clientX-lx,e.clientY-ly);
-lx=e.clientX;
-ly=e.clientY;
-}};
-$('look').onpointerup=$('look').onpointercancel=()=>lookId=null;
 let joyId=null,joyRect=null;
 function clearDirections(){joyId=null;stick.x=stick.y=motion.x=motion.z=0;$('knob').style.transform='';$('joy').classList.remove('engaged');$('joy').classList.add('resting');for(const k in keys)delete keys[k];}
 function joyMove(e){const r=joyRect,x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),radius=Math.max(1,(r.width-$('knob').offsetWidth)/2-6),m=Math.min(radius,l),strength=Math.max(0,(m/radius-.09)/.91);stick.x=l?x/l*strength:0;stick.y=l?y/l*strength:0;$('knob').style.transform='translate('+(l?x/l*m:0)+'px,'+(l?y/l*m:0)+'px)';}
@@ -647,7 +646,7 @@ if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.
 };
 $('new').onclick=()=>{if(!confirm('Delete the old world and create a new one?'))return;
 seed=(Math.random()*2147483647)|0;
-diff={};
+diff={};diffN=-1;
 warning='';
 generate();
 for(const m of meshes.values()){scene.remove(m);
@@ -664,8 +663,9 @@ $('note').textContent='New world ready. Press Play.';
 const sun=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({color:0xffe5a2,fog:false})),moon=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({color:0xcbdcf1,fog:false}));
 scene.add(sun,moon);
 let elapsed=Number.isFinite(saved?.elapsed)?saved.elapsed:80;
-function sky(){let a=elapsed/540*Math.PI*2,light=(Math.sin(a)+1)/2,blue=new THREE.Color('#79b5dd'),night=new THREE.Color('#0a1429'),warm=new THREE.Color('#b97962');
-let c=night.clone().lerp(blue,light);
+const SKY_BLUE=new THREE.Color('#79b5dd'),SKY_NIGHT=new THREE.Color('#0a1429'),SKY_WARM=new THREE.Color('#b97962'),skyColor=new THREE.Color();
+function sky(){let a=elapsed/540*Math.PI*2,light=(Math.sin(a)+1)/2,blue=SKY_BLUE,night=SKY_NIGHT,warm=SKY_WARM;
+let c=skyColor.copy(night).lerp(blue,light);
 if(light>.28&&light<.65)c.lerp(warm,(1-Math.abs(light-.465)/.185)*.5);
 scene.background=c;
 scene.fog.color.copy(c);
@@ -756,14 +756,17 @@ save();
 }
 $('toTitleDeath').onclick=()=>{$('death').style.display='none';hp=hunger=20;ui();$('menu').onclick();};
 $('toTitleWin').onclick=()=>{$('win').style.display='none';$('menu').onclick();};
-function goalText(){if(mode!=='survival')return 'Creative: build anything you like. No goal and no damage.';
-if(won)return 'Survival won: you forged an Iron Sword. Keep exploring.';
-let iron=Math.min(inv.iron||0,2),stick=Math.min(inv.stick||0,1),tier=(inv.sp||inv.ip)?'':' · mine stone with a wooden pickaxe first';
-return 'Goal: Iron Sword. Iron ore '+iron+'/2 · stick '+stick+'/1'+tier;
+// Survival path: four steps, each unlocked by the mining and crafting rules already in the game.
+function goalText(){if(mode!=='survival')return 'Creative: build anything you like. Nothing can hurt you.';
+if(won)return 'Survival won! You made an Iron Sword. Keep playing if you like.';
+if(!(inv.wp||inv.sp||inv.ip))return 'Goal: Iron Sword. Step 1 of 4: make a wooden pickaxe.';
+if(!(inv.sp||inv.ip))return 'Goal: Iron Sword. Step 2 of 4: make a stone pickaxe.';
+if((inv.iron||0)<2)return 'Goal: Iron Sword. Step 3 of 4: mine 2 iron ore. You have '+Math.min(inv.iron||0,2)+' of 2.';
+return 'Goal: Iron Sword. Step 4 of 4: craft it. You need 2 iron ore and 1 stick.';
 }
 function showCoach(){if(hasSeenCoach())return;
-$('coachText').textContent=mode==='survival'?'Survival: hearts are health, food is hunger. Mine iron ore, then use Craft to make an Iron Sword.':'Creative: build what you like. There is no goal and nothing can hurt you.';
-$('coachText').textContent+=' '+(matchMedia('(pointer:fine)').matches?'Desktop: WASD move, mouse look, Q break, E place, Space jump, Esc menu.':'Phone: left circle walks, drag the right side to look, use Jump, Break and Place.');
+$('coachText').textContent=mode==='survival'?'Survival: keep your hearts (health) and food (hunger) up. The goal at the top shows your next step.':'Creative: build anything you like. Nothing can hurt you.';
+$('coachText').textContent+=' '+(matchMedia('(pointer:fine)').matches?'Desktop: WASD to move, mouse to look, Q to break, E to place, Space to jump.':'Phone: drag the left circle to walk, drag the right side to look. Use Jump, Break and Place.');
 $('coach').hidden=false;
 clearTimeout(coachTimer);
 coachTimer=setTimeout(dismissCoach,25000);
@@ -812,7 +815,7 @@ $('survivalChoice').setAttribute('aria-pressed',String(s));
 $('modeBadge').textContent=s?'Survival':'Creative';
 $('goal').textContent=goalText();
 $('start').textContent=(s?'Survival':'Creative')+' Play';
-$('modeInfo').textContent=s?'Survival selected: gather blocks, craft, and watch health and hunger. Goal: craft an Iron Sword.':'Creative selected: unlimited blocks; no health or hunger loss. Swipe below for more blocks.';
+$('modeInfo').textContent=s?'Survival: gather, craft and keep your health and food up. Goal: make an Iron Sword.':'Creative: unlimited blocks. Nothing can hurt you. Swipe below for more blocks.';
 $('gear').style.display=s?'flex':'none';
 for(let e of $('gear').children)e.textContent=label(e.dataset.k)+' '+(inv[e.dataset.k]||0);
 [...$('bar').children].forEach((b,i)=>{b.lastChild.textContent=s?(inv[i+1]||0):i+1;
@@ -880,7 +883,8 @@ gaitBlend+=(moving-gaitBlend)*(1-Math.exp(-14*dt));
 walkTime+=dt*motion.speed*1.7;idleTime+=dt;
 avatar.userData.limbs.forEach((p,i)=>{const phase=i===0||i===3?0:Math.PI;p.rotation.x=Math.sin(walkTime+phase)*.55*gaitBlend+(i%2?Math.sin(idleTime*1.8)*.025*(1-gaitBlend):0);});
 avatar.position.y+=Math.abs(Math.sin(walkTime))*.025*gaitBlend;
-let ts=[...torches].sort((a,b)=>Math.hypot(a[0]-player.x,a[2]-player.z)-Math.hypot(b[0]-player.x,b[2]-player.z));
+let ts=torches;
+if(torches.length>lights.length)ts=[...torches].sort((a,b)=>Math.hypot(a[0]-player.x,a[2]-player.z)-Math.hypot(b[0]-player.x,b[2]-player.z));
 lights.forEach((l,i)=>{let t=ts[i];
 l.intensity=t&&night()?3:0;
 if(t)l.position.set(t[0]+.5,t[1]+1,t[2]+.5);
@@ -1103,9 +1107,8 @@ camera.lookAt(player.x,player.y+1,player.z);
 camera.rotation.order='YXZ';
 camera.rotation.set(pitch,yaw,0);
 }stream();
-if(dirty.size){let k=[...dirty].sort((a,b)=>{let [x,z]=a.split(',').map(Number),[u,v]=b.split(',').map(Number);
-return (x*16-player.x)**2+(z*16-player.z)**2-(u*16-player.x)**2-(v*16-player.z)**2;
-})[0];
+if(dirty.size){let k=null,best=Infinity;
+for(const key of dirty){let [x,z]=key.split(',').map(Number),d=(x*16-player.x)**2+(z*16-player.z)**2;if(d<best){best=d;k=key;}}
 build(k);
 }target=aim();
 outline.visible=!!target;
@@ -1117,7 +1120,7 @@ frames++;
 if(now-fpsAt>1000){fps=Math.round(frames*1000/(now-fpsAt));
 frames=0;
 fpsAt=now;
-$('stats').hidden=!/debug/.test(location.search);
+$('stats').hidden=!DEBUG;
 $('stats').textContent=fps+' FPS / '+renderer.info.render.triangles+' tris / '+renderer.info.render.calls+' calls / '+(low?'Low':'High');
 }if(now-st>7000){st=now;
 if(running)save();
@@ -1136,9 +1139,9 @@ stick.x=stick.y=0;
 }});
 $('note').textContent=warning||'Press Play - build your world';
 // Read-only diagnostics and tiny test hooks, useful while learning / profiling.
-window.BD4={worldSize:W,biome:(x,z)=>x<192&&z<192?'Grassland':z>=224?'Barren':x>=208?'Registan':'Grassland',cell:(x,y,z)=>base[idx(x,y,z)],camera:()=>camera.position.toArray()};
-window.BD3={state:()=>({zoom,yaw,crops:crops.map(c=>({...c})),farmTime,goats:goats.map(a=>({x:a.g.position.x,z:a.g.position.z,hp:a.hp})),foes:foes.map(a=>({kind:a.kind,hp:a.hp,fuse:a.fuse})),arrows:arrows.length}),makeGoat,makeFoe,cropStage,phaseThree,shoot,blast};
-window.BD={phase:()=>({mode,hp,hunger,inv,torches,mobs:mobs.length,upper}),craft,eat,damage,respawn,spawnMob,survival,player,get,edit,action,jump,save,look,select,physics,aim,keys,stick,stats:()=>({seed,changes:Object.keys(diff).length,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,chunks:meshes.size,queued:dirty.size,fps,low,selected,elapsed,pos:[player.x,player.y,player.z]}),time:t=>{elapsed=t;
+if(DEBUG)window.BD4={worldSize:W,biome:(x,z)=>x<192&&z<192?'Grassland':z>=224?'Barren':x>=208?'Registan':'Grassland',cell:(x,y,z)=>base[idx(x,y,z)],camera:()=>camera.position.toArray()};
+if(DEBUG)window.BD3={state:()=>({zoom,yaw,crops:crops.map(c=>({...c})),farmTime,goats:goats.map(a=>({x:a.g.position.x,z:a.g.position.z,hp:a.hp})),foes:foes.map(a=>({kind:a.kind,hp:a.hp,fuse:a.fuse})),arrows:arrows.length}),makeGoat,makeFoe,cropStage,phaseThree,shoot,blast};
+if(DEBUG)window.BD={phase:()=>({mode,hp,hunger,inv,torches,mobs:mobs.length,upper}),add,craft,eat,damage,respawn,spawnMob,survival,player,get,edit,action,jump,save,look,select,physics,aim,keys,stick,stats:()=>({seed,changes:Object.keys(diff).length,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,chunks:meshes.size,queued:dirty.size,fps,low,selected,elapsed,pos:[player.x,player.y,player.z]}),time:t=>{elapsed=t;
 sky();
 },view:(y,p)=>{yaw=y;
 pitch=p;
