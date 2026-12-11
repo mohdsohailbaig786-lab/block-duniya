@@ -8,18 +8,23 @@ Play it here: https://mohdsohailbaig786-lab.github.io/block-duniya/
 
 ## Running it
 
-There is no server to set up and no build step. Open `index.html` in a modern
+There is no build step. Serve the folder with any static web server (for
+example `python3 -m http.server` run inside the folder) and open it in a modern
 browser, or use the live link above. After one online visit the game can open
 without internet, because the service worker keeps a copy of the game files.
 
 ## Controls
 
-- Desktop: WASD or arrow keys to move, mouse to look, left click to break,
-  right click to place.
+- Computer: WASD or arrow keys to walk, Space to jump, mouse to look (click
+  the game to capture the mouse; Esc frees it). Left click breaks and right
+  click places in first-person view. Q breaks and E places in either view.
+  Number keys 1 to 9 pick a block.
 - Phone: drag the left circle to walk, drag the right side to look, and use the
-  on-screen Break, Place and Jump buttons.
+  on-screen Break, Place and Jump buttons. Tap a block in the bottom bar to pick
+  it.
 
-The About screen in the game shows the same controls.
+The "How to play" screen in the game shows the same controls, the goal of each
+mode, and what each block and item does.
 
 ## Files
 
@@ -28,6 +33,9 @@ The About screen in the game shows the same controls.
 - `offline.html` - the page shown when the game is opened offline before it was saved
 - `manifest.json` and the `icon-*.png` files - app name and home screen icons
 - `.nojekyll` - tells GitHub Pages to serve the files as they are
+- `.github/workflows/itch-upload.yml` - a manual workflow (started by hand from
+  the Actions tab) that checks the live files and uploads the game to itch.io.
+  A normal push to `main` does not run it.
 
 ## Third-party code
 
