@@ -194,13 +194,14 @@ body.survival-hud #joy,body.survival-hud #actions{bottom:calc(82px + env(safe-ar
 requestAnimationFrame(()=>{setTimeout(async()=>{
 'use strict';
 // Initialize cloud saves before any world is generated or loaded.
-let worldStorage;
+let worldStorage, gameplaySdk = null;
 try {
   const sdk = window.CrazyGames?.SDK;
   if (sdk) {
     await sdk.init();
     if (sdk.environment === 'crazygames' || sdk.environment === 'local') {
       worldStorage = sdk.data;
+      gameplaySdk = sdk;
     }
   }
 } catch (error) {
@@ -212,6 +213,19 @@ if (!worldStorage) worldStorage = window.localStorage;
 const $=id=>document.getElementById(id), W=320,H=48,C=16, KEY='block-duniya-phase1';
 const names=['Grass','Dirt','Stone','Cobble','Planks','Wood','Leaves','Sand','Glass','Coal ore','Iron ore'];
 let seed=(Math.random()*2147483647)|0, diff={}, saved=null, warning='', running=false, selected=1, low=true, muted=true, audio;
+// Report only real gameplay transitions after initialization and world readiness.
+let gameplayActive = false;
+function syncGameplay(active = running && !document.hidden) {
+  if (!gameplaySdk || active === gameplayActive) return;
+  gameplayActive = active;
+  try {
+    if (active) gameplaySdk.game.gameplayStart();
+    else gameplaySdk.game.gameplayStop();
+  } catch (error) {
+    console.warn('CrazyGames gameplay event unavailable:', error);
+  }
+}
+window.addEventListener('pagehide', () => syncGameplay(false));
 try{saved=JSON.parse(worldStorage.getItem(KEY));
 if(saved&&Number.isInteger(saved.seed)&&saved.diff&&typeof saved.diff==='object'){seed=saved.seed;
 diff=saved.diff;
@@ -580,6 +594,7 @@ stream(true);
 $('helpBtn').onclick=()=>{$('help').style.display=$('help').style.display==='block'?'none':'block';
 };
 $('menu').onclick=()=>{running=false;
+syncGameplay();
 document.exitPointerLock?.();
 $('overlay').style.display='grid';
 save();
@@ -732,6 +747,7 @@ function damage(n){if(mode!=='survival'||hp<=0)return;
 hp=Math.max(0,hp-n);
 ui();
 if(!hp){running=false;
+syncGameplay();
 document.exitPointerLock?.();
 $('death').style.display='grid';
 save();
@@ -1009,6 +1025,7 @@ outline.visible=!!target;
 if(target)outline.position.set(target.x+.5,target.y+.5,target.z+.5);
 sky();
 renderer.render(scene,camera);
+syncGameplay();
 frames++;
 if(now-fpsAt>1000){fps=Math.round(frames*1000/(now-fpsAt));
 frames=0;
@@ -1025,7 +1042,7 @@ renderer.setSize(innerWidth,innerHeight);
 window.addEventListener('resize',resizeGame);
 window.addEventListener('orientationchange',()=>{requestAnimationFrame(resizeGame);setTimeout(resizeGame,200);});
 window.addEventListener('pagehide',save);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();
+document.addEventListener('visibilitychange',()=>{syncGameplay();if(document.hidden){save();
 for(let k in keys)delete keys[k];
 stick.x=stick.y=0;
 }});
@@ -1061,7 +1078,7 @@ refreshApp();requestAnimationFrame(()=>{$('splash').classList.add('ready');$('sp
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?ui=controls-v6', {scope: './', updateViaCache: 'none'}).catch(function (error) {
+    navigator.serviceWorker.register('./sw.js?ui=controls-v7', {scope: './', updateViaCache: 'none'}).catch(function (error) {
       console.warn('Could not prepare offline mode:', error);
     });
   });
