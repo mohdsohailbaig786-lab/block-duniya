@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'block-duniya-v3';
+const CACHE = 'block-duniya-v4';
 const ROOT = new URL('./', self.location.href);
 const SHELL = new URL('index.html', ROOT).href;
 const ENGINE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js';
