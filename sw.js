@@ -1,6 +1,6 @@
 'use strict';
 // Offline cache for Block Duniya. Only complete, successful responses are ever stored.
-const CACHE = 'block-duniya-v9';
+const CACHE = 'block-duniya-v10-black-hole';
 const ROOT = new URL('./', self.location.href);
 const SHELL = new URL('index.html', ROOT).href;
 const OFFLINE = new URL('offline.html', ROOT).href;
